@@ -1,0 +1,353 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#fff;
+    font-family:sans-serif;
+    overflow:hidden;
+    position:relative;
+}
+
+.card {
+  width: 320px;
+  height: 400px;
+  background: rgba(44, 44, 44, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 20px;
+  box-shadow: 10px 10px 25px #141421, -10px -10px 25px rgba(0,0,0,0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  transition: backdrop-filter 0.5s ease, background 0.5s ease;
+}
+
+/* Layer blur terpisah */
+/* Blur seluruh card saat play */
+
+/* Saat play aktifkan blur */
+.card.play {
+  filter: blur(8px);
+}
+
+.album-container {
+  position: relative;
+  width: 190px;
+  height: 190px;
+  transition: transform 1s ease;
+  z-index: 2;
+}
+
+.cover {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 2;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.disc-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 190px;
+  height: 190px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 1s ease;
+  z-index: 1;
+}
+
+.disc {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid #111;
+  animation: spin 5s linear infinite;
+  animation-play-state: paused;
+  position: relative;
+}
+
+.disc img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.disc::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, #222 40%, #000 100%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.card.play .disc-wrapper {
+  transform: translateX(100px);
+}
+
+.card.play .disc {
+  animation-play-state: running;
+}
+
+.card.play .album-container {
+  transform: translateX(-40px);
+}
+
+.controls {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+  z-index: 10; /* tombol tetap di atas blur */
+}
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #262626;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: inset 2px 2px 6px #1e1e2e, inset -2px -2px 6px #0f0f0f;
+  transition: 0.2s;
+  position: relative;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* Lirik overlay */
+.lyrics-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 400px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.lyrics-line {
+  position: absolute;
+  opacity: 0;
+  font-size: 14px;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+  text-align: center;
+  color: white;
+}
+
+.lyrics-line.active {
+  opacity: 1;
+  font-size: 22px;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(255,255,255,0.8);
+  transform: translateY(0);
+}
+
+.lyrics-line.previous {
+  opacity: 0;/*atur buat lirik selanjutnya dan sebelumnya*/
+  font-size: 14px;
+  transform: translateY(-20px);
+}
+
+.lyrics-line.next {
+  opacity: 0;/*atur buat lirik selanjutnya dan sebelumnya*/
+  font-size: 14px;
+  transform: translateY(20px);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.copyright {
+  position: absolute;
+  bottom: 10px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  width: 100%;
+  pointer-events: none; /* supaya tidak mengganggu klik */
+  z-index: 10;
+}
+.lyrics-line .original {
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+}
+
+
+#musicPage{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .5s ease, visibility .5s ease;
+}
+
+#musicPage.show{
+    opacity:1;
+    visibility:visible;
+}
+
+#musicPage::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url("1.jpg") center/cover no-repeat;
+    transition:.4s;
+    z-index:-1;
+}
+
+#musicPage.play::before{
+    filter:blur(10px);
+    transform:scale(1.1);
+}
+.fake-cashier{
+    position:fixed;
+    inset:0;
+    background:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:99999;
+
+    opacity:1;
+    visibility:visible;
+    transition:opacity .5s ease, visibility .5s ease;
+}
+
+.fake-cashier.hide{
+    opacity:0;
+    visibility:hidden;
+}
+
+.cash-box{
+    width:320px;
+    padding:25px;
+    border-radius:12px;
+    background:#fff;
+    box-shadow:0 0 15px rgba(0,0,0,.15);
+}
+
+.cash-box h2{
+    margin-bottom:20px;
+}
+
+.cash-box label{
+    display:block;
+    margin-bottom:8px;
+}
+
+.cash-box input{
+    width:100%;
+    padding:12px;
+    font-size:18px;
+    margin-bottom:20px;
+}
+
+.cash-box button{
+    width:100%;
+    padding:14px;
+    background:#16a34a;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+.meteor{
+    position:absolute;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:
+        0 0 8px #fff,
+        0 0 18px rgba(255,255,255,.9),
+        0 0 30px rgba(255,255,255,.5);
+    pointer-events:none;
+    z-index:1000;
+    animation: meteorMove 4s linear forwards;
+}
+
+/* EKOR DI BELAKANG BINTANG */
+.meteor::before{
+    content:"";
+    position:absolute;
+    left:-170px;
+    top:250%;   /* semakin kecil semakin naik */
+    transform:translateY(-50%) rotate(-8deg);
+    width:170px;
+    height:3px;
+    background:linear-gradient(
+        to right,
+        rgba(255,255,255,0),
+        rgba(255,255,255,.15),
+        rgba(255,255,255,.45),
+        rgba(255,255,255,.9)
+    );
+    filter:blur(2.8px);
+    border-radius:50px;
+}
+
+@keyframes meteorMove{
+    0%{
+        transform:translate(0,0) rotate(135deg);
+        opacity:1;
+    }
+
+    50%{
+        opacity:1; /* tetap terlihat hampir sampai keluar layar */
+    }
+
+    100%{
+        transform:translate(-170vw,170vh) rotate(135deg);
+        opacity:0;
+    }
+}

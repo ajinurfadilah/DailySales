@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Sales</title>
+  <link rel="stylesheet" href="aji.css">
+</head>
+<body>
+  <!-- Fake Kasir -->
+<div id="fakeCashier" class="fake-cashier">
+    <div class="cash-box">
+        <h2>Daily Sales</h2>
+
+        <label>Cash</label>
+        <input type="number" placeholder="Masukkan nominal">
+
+        <button id="nextBtn">Next</button>
+    </div>
+</div>
+
+<div id="musicPage">
+    <!-- seluruh isi card music player -->
+  <div class="card" id="player">
+  <div class="album-container">
+    <div class="cover">
+      <img src="1.gif" alt="Cover">
+    </div>
+    <div class="disc-wrapper" id="discWrapper">
+      <div class="disc" id="disc">
+        <img src="lalubiru.jpeg" alt="Disc">
+      </div>
+    </div>
+  </div>
+  <!-- Copyright -->
+
+
+  <!-- Layer blur -->
+  <div class="blur-layer"></div>
+
+  <!-- Tombol play tetap di atas blur -->
+  <div class="controls">
+    <button id="play">▶️</button>
+  </div>
+
+  <audio id="audio" src="lalubiru.mp3"></audio>
+</div>
+<div class="lyrics-overlay" id="lyricsOverlay"></div>
+<div class="copyright">© 2025 Aji Nurfadilah</div>
+</div>
+<script src="aji.js"></script>
+</body>
+</html>
